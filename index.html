@@ -1,0 +1,120 @@
+<!doctype html><html lang="en-ZA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Personal Retirement Calculator | Projection</title><style>
+:root{color-scheme:light;--navy:#193637;--muted:#526477;--gold:#317469;--line:#dce3eb;--bg:#f4f6f9}*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--navy);background:var(--bg)}main{max-width:1100px;margin:auto;padding:28px 18px}header{background:var(--navy);color:white;border-radius:18px;padding:24px 28px;margin-bottom:18px}h1{font-size:clamp(25px,4vw,36px);line-height:1.1;margin:0 0 10px}h2{font-size:19px;margin:0 0 12px}p{margin:8px 0}header p{color:#d4dfeb} .layout{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 3px 10px #19363708}.control{padding:13px 0;border-bottom:1px solid var(--line)}.control:last-child{border:0}.labelrow{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:600}.number{width:126px;border:1px solid #aebdca;border-radius:8px;padding:8px;font:inherit;text-align:right;color:var(--navy)}input[type=range]{width:100%;accent-color:#24557f;margin:13px 0 1px}.limits{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.sub{color:var(--muted);font-size:13px}.hero{background:var(--navy);color:white;border-radius:12px;padding:20px;margin-bottom:14px}.hero .sub{color:#d4dfeb}.value{font-size:clamp(25px,4vw,37px);font-weight:750;font-variant-numeric:tabular-nums;line-height:1.15;margin:6px 0}.gold{color:#f1cc74}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{border:1px solid var(--line);border-radius:10px;padding:13px;min-width:0}.stat strong{display:block;font-size:clamp(18px,2.7vw,24px);overflow-wrap:anywhere;margin-top:4px}.bar{height:18px;display:flex;overflow:hidden;border-radius:5px;background:#edf1f5;margin:14px 0 7px}.bar span{height:100%}.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--muted)}.dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}button{font:inherit;font-weight:600;padding:9px 14px;border:1px solid #b7c4d1;background:white;border-radius:8px;color:var(--navy);cursor:pointer}button:hover{background:#edf2f7}button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left}.full{margin-top:16px}.notice{padding:10px 12px;border-left:3px solid var(--gold);background:#fff8e7;border-radius:4px;margin-top:12px}.chart{width:100%;height:auto;display:block}details{margin-top:14px}summary{cursor:pointer;font-weight:600}code{font-size:12px;white-space:normal}footer{color:var(--muted);font-size:12px;margin:18px 0}@media(max-width:760px){.layout{grid-template-columns:1fr}.panel{padding:16px}header{padding:22px}main{padding:12px}.number{width:116px}}@media print{body{background:white}main{max-width:none;padding:0}.layout{grid-template-columns:1fr 1fr}.actions,input[type=range],.limits{display:none} .panel{break-inside:avoid;box-shadow:none}header,.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+.preview-warning{margin:0 0 16px;color:#513c0c}.preview-warning p{font-size:14px;margin:5px 0 0}[hidden]{display:none!important}.panel{min-width:0}.number{font-size:16px;min-height:44px;flex-shrink:0}input[type=range]{min-height:44px;touch-action:pan-y;cursor:pointer}button{min-height:44px}button:disabled{opacity:.55;cursor:default}.hero .value{overflow-wrap:anywhere}.control label{line-height:1.3}.chart{min-height:130px}table{table-layout:fixed}td,th{overflow-wrap:anywhere} @media(max-width:480px){main{padding:10px}.panel{padding:15px}.labelrow{gap:8px}.number{width:110px}.stat{padding:10px}.stat strong{font-size:18px}.hero{padding:16px}table{font-size:12px}.actions button{flex:1}.limits{font-size:11px}}@media(max-width:340px){.stats{grid-template-columns:1fr}.labelrow{align-items:flex-start}.number{width:95px}}@media print{.preview-warning{display:none}}
+
+:root{--gold:#38776c}.gold{color:#a5e6cc}input[type=range],progress{accent-color:#287065} .notice{background:#edf6f1} progress{width:100%;height:16px}summary{padding:12px 0}h3{font-size:16px;margin:20px 0 0}.chart{height:225px}.value,output{overflow-wrap:anywhere}.help{font-size:14px;color:var(--muted)}.jump{color:white}.panel{overflow-wrap:anywhere} @media print{.jump,.scrub{display:none}.panel{break-inside:auto}.stat,.control,tr,svg{break-inside:avoid}.layout{display:block}.number{border:none}details>p{display:block}}
+</style></head><body><main><header><h1>Personal Retirement Calculator</h1><p>Adjust the fictional examples to explore your retirement income. Use a slider or type a figure. Results update as you go.</p><a class="jump" href="#results">View projection ↓</a></header><noscript>Open this page in a browser with JavaScript enabled to use the calculator.</noscript><div class="layout"><section class="panel"><h2>Adjust your assumptions</h2><div id="controls"></div><div class="actions"><button id="reset">Reset examples</button><button id="print">Print / save PDF</button></div></section><section class="panel" id="results"><h2>Your retirement projection</h2><div class="hero"><div class="sub">Projected capital in today's rand</div><div class="value" id="capital"></div><div class="sub" id="horizon"></div><div class="sub">Monthly passive income in today's rand</div><div class="value gold" id="income"></div></div><div class="stats" id="stats"></div><p id="guidance"></p><progress id="progress" max="100" aria-label="Retirement target funded"></progress><p class="notice" id="extra"></p></section></div><section class="panel full"><h2>Investment growth in today's rand</h2><svg class="chart" id="chart" width="100%" role="img" aria-label="Annual portfolio balances in today's rand"></svg><div class="scrub"><label for="year">Explore a year on the chart</label><input type="range" id="year" min="0" value="0" step="1"></div><output id="point" for="year"></output><h2 style="margin-top:24px">Return scenarios</h2><p class="sub">Annual nominal total return varies by two percentage points either side of your assumption. Both money columns show today's rand.</p><table><thead><tr><th scope="col">Scenario / return</th><th scope="col">Capital</th><th scope="col">Monthly passive income</th></tr></thead><tbody id="scenarios"></tbody></table><details><summary>How the projections work</summary>
+<p>We use an effective annual total return after your assumed investment costs. It includes reinvested dividends, interest and capital appreciation. For example, an 8% total return including 3% income already includes that income. We do not add the retirement yield during accumulation.</p>
+<p>For annual return r as a decimal, monthly return m = (1 + r)^(1/12) − 1. Each month we multiply the previous balance by 1 + m, then add the contribution. Contributions increase after every 12 payments by the annual increase you enter. Each deposit compounds for the months left until retirement. At zero return, final capital equals starting capital plus all payments.</p>
+<p>Nominal capital is the balance in future rand. Divide by (1 + annual inflation)^years to find today's purchasing power. The annual real return is (1 + total return) / (1 + inflation) − 1. Nominal investment growth is the ending nominal balance less the starting balance and all nominal payments.</p>
+<p>Estimated yearly passive income equals real capital × yield, with the monthly average equal to one twelfth. The separate withdrawal estimate is the total first-year spending budget, including any distributions spent. Selling assets may fund the balance. Never add both figures together. All income estimates are before personal tax.</p>
+<p>Required capital in today's rand equals 12 × desired monthly income / withdrawal rate. Shortfall equals the positive difference between the target and projected real capital. We divide that gap by the projected real value of an extra R1 per month to estimate the extra starting contribution, increasing at the same rate as your other payments. At a zero withdrawal rate a positive target cannot be funded under this rule.</p>
+<p>If retirement age is at or below current age, results use the current portfolio immediately. We do not reconstruct past contributions or forecast drawdown after retirement. Returns, yield and inflation are constant assumptions. Market volatility, longevity, tax changes and sequence-of-returns risk can change the outcome.</p></details></section><footer>Illustrative projections only. This calculator does not provide personalised financial advice or guarantee a sustainable income. Your entries stay in this browser tab and clear when you reload. The calculator uses no analytics or cookies.</footer></main><script>
+'use strict';
+const $ = id => document.getElementById(id);
+const currency = new Intl.NumberFormat('en-ZA', {style:'currency', currency:'ZAR', maximumFractionDigits:0, minimumFractionDigits:0});
+const money = n => currency.format(n);
+const fields = [
+  ['age','Current age',18,80,40,1,'Timeline','Use your age today.'],
+  ['retire','Retirement age',18,100,65,1,'','An earlier age means you are already retired.'],
+  ['start','Existing investment capital (R)',0,100000000,500000,1,'Investments','Current portfolio balance in rand.'],
+  ['monthly','Monthly contribution (R)',0,1000000,5000,1,'','First monthly payment, made at month-end.'],
+  ['increase','Annual contribution increase (%)',0,30,4.5,.01,'','Increase applied once a year.'],
+  ['rate','Annual total investment return (%)',-30,30,8.68,.01,'','Nominal return, including reinvested income, after assumed fees.'],
+  ['inflation','Annual inflation (%)',0,20,4.5,.01,'','Used to express future balances in today’s rand.'],
+  ['yield','Annual passive income yield (%)',0,20,4,.01,'Retirement income','Expected dividends and interest as a share of the portfolio at retirement.'],
+  ['desired','Desired monthly income (R)',0,1000000,25000,1,'','Monthly spending target in today’s rand.'],
+  ['withdraw','Annual withdrawal rate (%)',0,20,4,.01,'','First-year spending from the portfolio, including distributions.']
+];
+const state = {};
+function project(s, rate=s.rate) {
+  const years = Math.max(0,s.retire-s.age);
+  const monthlyFactor = (1+rate/100)**(1/12);
+  let balance=s.start, deposits=0, unit=0, scale=1;
+  const points=[balance];
+  for(let year=1;year<=years;year++){
+    const payment=s.monthly*scale;
+    for(let month=0;month<12;month++){
+      balance=balance*monthlyFactor+payment;
+      unit=unit*monthlyFactor+scale;
+      deposits+=payment;
+    }
+    points.push(balance/(1+s.inflation/100)**year);
+    scale*=1+s.increase/100;
+  }
+  return {years,points,real:points[years],balance,deposits,unit:unit/(1+s.inflation/100)**years};
+}
+for(const [id,label,min,max,initial,step,group,hint] of fields){
+  state[id]=initial;
+  if(group) $('controls').insertAdjacentHTML('beforeend','<h3>'+group+'</h3>');
+  const attrs=' min="'+min+'" max="'+max+'" step="'+step+'" value="'+initial+'" aria-describedby="'+id+'-hint"';
+  $('controls').insertAdjacentHTML('beforeend','<div class="control"><div class="labelrow"><label for="'+id+'-number">'+label+'</label><input class="number" type="number" inputmode="'+(id==='rate'?'text':step===1?'numeric':'decimal')+'" id="'+id+'-number"'+attrs+'></div><input type="range" id="'+id+'-range" aria-label="'+label+'"'+attrs+'><div class="sub" id="'+id+'-hint">'+hint+'</div></div>');
+  const num=$(id+'-number'), slider=$(id+'-range');
+  function apply(v){ state[id]=v; slider.value=v; update(); }
+  slider.oninput=()=>{num.value=slider.value;apply(+slider.value)};
+  num.oninput=()=>{if(num.value!=='' && num.validity.valid) apply(+num.value)};
+  num.onblur=()=>{
+    if(num.value!=='' && Number.isFinite(num.valueAsNumber)){
+      slider.value=num.value; apply(+slider.value);
+    }
+    num.value=state[id];
+  };
+}
+const cards=[
+  ['target','Capital required · today'],['gap','Funding gap · today'],['contributions','New contributions · nominal sum'],['growth','Compound growth · nominal'],['nominal','Projected capital · future rand'],['annual','Annual passive income · today'],['spend','Monthly withdrawal budget · today'],['realrate','Annual real total return']
+];
+for(const [id,label] of cards) $('stats').insertAdjacentHTML('beforeend','<div class="stat"><div class="sub" id="'+id+'-label">'+label+'</div><strong id="'+id+'"></strong></div>');
+let projection, lastYears=-1;
+function chart(){
+  const {years,points}=projection, i=+$('year').value;
+  const width=Math.max(200,$('chart').clientWidth), left=56, right=width-12;
+  const x=k=>left+(years?k/years:0)*(right-left);
+  const max=Math.max(1,...points), y=v=>185-155*v/max;
+  let svg='';
+  for(let k=0;k<=4;k++){
+    const v=max*k/4, pos=y(v);
+    const label=new Intl.NumberFormat('en-ZA',{notation:'compact',maximumFractionDigits:1}).format(v);
+    svg+='<line x1="'+left+'" x2="'+right+'" y1="'+pos+'" y2="'+pos+'" stroke="#dce3eb"/><text x="50" y="'+(pos+4)+'" text-anchor="end" font-size="12">'+label+'</text>';
+  }
+  svg+='<polyline fill="none" stroke="#287065" stroke-width="3" points="'+points.map((v,k)=>x(k)+','+y(v)).join(' ')+'"/><circle cx="'+x(i)+'" cy="'+y(points[i])+'" r="5" fill="#193637"/><text x="'+left+'" y="212">Age '+state.age+'</text>';
+  if(years) svg+='<text x="'+right+'" y="212" text-anchor="end">Age '+(state.age+years)+'</text>';
+  $('chart').innerHTML=svg;
+  $('point').textContent='Age '+(state.age+i)+' · '+money(points[i])+' in today’s rand';
+}
+function update(){
+  projection=project(state);
+  const {real,years,balance,deposits,unit}=projection;
+  const target=state.desired===0?0:state.withdraw>0?1200*state.desired/state.withdraw:Infinity;
+  const gap=target-real, annual=real*state.yield/100;
+  const values={capital:real,income:annual/12,annual,contributions:deposits,growth:balance-state.start-deposits,nominal:balance,spend:real*state.withdraw/1200,target,gap:Math.abs(gap)};
+  for(const [id,v] of Object.entries(values)) $(id).textContent=Number.isFinite(v)?money(v):'No finite target';
+  $('realrate').textContent=(((1+state.rate/100)/(1+state.inflation/100)-1)*100).toFixed(2)+'%';
+  $('gap-label').textContent=gap>0?'Capital shortfall · today':'Capital surplus · today';
+  $('horizon').textContent=years?years+' years until retirement at age '+state.retire:'0 years remaining. Using your current portfolio.';
+  $('progress').value=target?Math.min(100,100*real/target):100;
+  $('guidance').textContent=target===0?'No income target entered.':!Number.isFinite(target)?'A positive income target requires a withdrawal rate above zero.':(100*real/target).toFixed(1)+'% of your capital target funded.';
+  $('extra').textContent=gap<=0?'Additional monthly investment required: R0.':!Number.isFinite(target)?'Additional contribution cannot be estimated at a zero withdrawal rate.':!years?'Retirement is immediate. There are no future contribution months to close this shortfall.':'Additional starting monthly investment required: '+money(Math.ceil(gap/unit))+'.';
+  $('scenarios').innerHTML=['Conservative','Moderate','Favourable'].map((label,i)=>{
+    const rate=state.rate+2*(i-1), value=project(state,rate).real;
+    return '<tr><th scope="row">'+label+'<br>'+Number(rate.toFixed(2))+'%</th><td>'+money(value)+'</td><td>'+money(value*state.yield/1200)+'</td></tr>';
+  }).join('');
+  $('year').max=years;
+  $('year').disabled=!years;
+  if(lastYears!==years) $('year').value=years;
+  lastYears=years; chart();
+}
+$('year').oninput=chart;
+$('chart').onclick=e=>{
+  const rect=$('chart').getBoundingClientRect();
+  $('year').value=Math.round((e.clientX-rect.left-56)/(rect.width-68)*projection.years);
+  chart();
+};
+$('reset').onclick=()=>{
+  for(const [id,,, ,initial] of fields){state[id]=initial;$(id+'-range').value=initial;$(id+'-number').value=initial}
+  lastYears=-1;update();
+};
+$('print').onclick=()=>window.print();
+window.addEventListener('resize',chart);
+update();
+</script></body></html>
