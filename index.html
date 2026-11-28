@@ -24,7 +24,7 @@ const fields = [
   ['rate','Annual total investment return (%)',-30,30,8.68,.01,'','Nominal return, including reinvested income, after assumed fees.'],
   ['inflation','Annual inflation (%)',0,20,4.5,.01,'','Used to express future balances in today’s rand.'],
   ['yield','Annual passive income yield (%)',0,20,4,.01,'Retirement income','Expected dividends and interest as a share of the portfolio at retirement.'],
-  ['desired','Desired monthly income (R)',0,1000000,25000,1,'','Monthly spending target in today’s rand.'],
+  ['desired','Desired monthly income (R)',0,1000000,25000,1,'','Slide in R5 000 steps or type an exact amount. Monthly spending target in today’s rand.'],
   ['withdraw','Annual withdrawal rate (%)',0,20,4,.01,'','First-year spending from the portfolio, including distributions.']
 ];
 const state = {};
@@ -51,12 +51,14 @@ for(const [id,label,min,max,initial,step,group,hint] of fields){
   const attrs=' min="'+min+'" max="'+max+'" step="'+step+'" value="'+initial+'" aria-describedby="'+id+'-hint"';
   $('controls').insertAdjacentHTML('beforeend','<div class="control"><div class="labelrow"><label for="'+id+'-number">'+label+'</label><input class="number" type="number" inputmode="'+(id==='rate'?'text':step===1?'numeric':'decimal')+'" id="'+id+'-number"'+attrs+'></div><input type="range" id="'+id+'-range" aria-label="'+label+'"'+attrs+'><div class="sub" id="'+id+'-hint">'+hint+'</div></div>');
   const num=$(id+'-number'), slider=$(id+'-range');
+  if (id === 'desired') slider.step = '5000';
   function apply(v){ state[id]=v; slider.value=v; update(); }
   slider.oninput=()=>{num.value=slider.value;apply(+slider.value)};
   num.oninput=()=>{if(num.value!=='' && num.validity.valid) apply(+num.value)};
   num.onblur=()=>{
     if(num.value!=='' && Number.isFinite(num.valueAsNumber)){
-      slider.value=num.value; apply(+slider.value);
+      if (id === 'desired') apply(Math.max(min, Math.min(max, Math.round(num.valueAsNumber))));
+      else { slider.value=num.value; apply(+slider.value); }
     }
     num.value=state[id];
   };
